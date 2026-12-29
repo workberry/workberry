@@ -1,0 +1,51 @@
+# Makes the installers from what scripts/build.mjs put into build/.
+appId: app.workberry.desktop # src/main/index.ts tells Windows the same name, or notifications go missing
+productName: Workberry
+copyright: Workberry
+directories:
+  app: build/app
+  buildResources: assets
+  output: release
+# The app brings everything along already, so there is nothing to install or to compile.
+npmRebuild: false
+publish: null
+extraResources:
+  - from: build/pty
+    to: pty
+    filter:
+      - lib/**
+      - package.json
+      - LICENSE
+  - from: build/THIRD-PARTY-LICENSES.txt
+    to: THIRD-PARTY-LICENSES.txt
+  - from: ../../LICENSE
+    to: LICENSE.txt
+# Looks into the finished folder before an installer is made of it.
+afterPack: scripts/check-package.mjs
+win:
+  target: nsis
+  icon: assets/icon.png
+  # Named here, because ${platform} is the computer this runs on, not the one it is made for.
+  extraResources:
+    - from: build/pty/prebuilds/win32-${arch}
+      to: pty/prebuilds/win32-${arch}
+nsis:
+  # One click, for this person only: no administrator is asked for.
+  oneClick: true
+  perMachine: false
+  artifactName: Workberry-Setup-${version}.exe
+  differentialPackage: false
+  # Only needed for installing with an administrator.
+  packElevateHelper: false
+  # What someone logged and set up stays when Workberry is uninstalled.
+  deleteAppDataOnUninstall: false
+mac:
+  target: zip
+  artifactName: Workberry-${version}-mac-${arch}.zip
+  icon: assets/icon.png
+  extraResources:
+    - from: build/pty/prebuilds/darwin-${arch}
+      to: pty/prebuilds/darwin-${arch}
+  # Signed for this computer only, without looking for anyone's certificate.
+  identity: '-'
+  hardenedRuntime: false

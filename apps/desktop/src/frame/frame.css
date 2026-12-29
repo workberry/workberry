@@ -1,0 +1,221 @@
+@import '@xterm/xterm/css/xterm.css';
+
+:root {
+  --ink: #0f172a;
+  --soft: #475569;
+  --line: #e2e8f0;
+  --paper: #f8fafc;
+  --accent: #4f46e5;
+  --night: #0f172a;
+  --night-line: #1e293b;
+  --night-ink: #cbd5e1;
+  font:
+    12px/1.4 Inter,
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: var(--ink);
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  user-select: none;
+}
+button,
+select {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  border-radius: 4px;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* Workberry is drawn over this; it shows while the server starts, or when it cannot. */
+#stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--soft);
+  text-align: center;
+}
+#stage h1 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--ink);
+}
+#stage p {
+  margin: 0;
+  max-width: 46ch;
+}
+#stage .row {
+  display: flex;
+  gap: 8px;
+}
+#stage button {
+  padding: 6px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+#stage button:hover {
+  background: #f1f5f9;
+}
+
+#panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--night);
+  color: var(--night-ink);
+}
+#handle {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  cursor: ns-resize;
+  z-index: 1;
+}
+#handle:hover,
+#handle.moving,
+#handle:focus-visible {
+  background: var(--accent);
+  outline: none;
+}
+#panel header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 6px 8px 0;
+  border-bottom: 1px solid var(--night-line);
+}
+#panel header button,
+#panel header select {
+  height: 24px;
+  padding: 0 8px;
+}
+#panel header button:hover,
+#panel header select:hover {
+  background: var(--night-line);
+  color: #fff;
+}
+#panel header select option {
+  background: var(--night);
+}
+#add {
+  font-size: 16px;
+  line-height: 1;
+}
+#hide {
+  display: flex;
+  align-items: center;
+}
+#tabs {
+  display: flex;
+  gap: 2px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tab {
+  display: flex;
+  align-items: center;
+  flex: none;
+  border-radius: 4px;
+}
+.tab.on {
+  background: var(--night-line);
+  color: #fff;
+}
+.tab .close {
+  padding: 0 6px;
+  opacity: 0.6;
+}
+.tab .close:hover {
+  opacity: 1;
+}
+#screens {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.screen {
+  position: absolute;
+  inset: 8px 4px 4px 12px;
+  user-select: text;
+}
+#screens .problem {
+  padding: 12px;
+  color: #fca5a5;
+}
+
+#bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 30px;
+  padding: 0 8px;
+  border-top: 1px solid var(--line);
+  background: #fff;
+  color: var(--soft);
+}
+#bar button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 8px;
+  min-width: 0;
+  white-space: nowrap;
+}
+#bar button:hover {
+  background: #f1f5f9;
+  color: var(--ink);
+}
+#bar button[aria-pressed='true'] {
+  background: #eef2ff;
+  color: #4338ca;
+}
+#bar .branch {
+  padding: 0 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#bar .branch b {
+  font-weight: 500;
+  color: var(--ink);
+}
+#bar .wrong {
+  color: #be123c;
+}
+.space {
+  flex: 1;
+}
+#bar svg {
+  flex: none;
+}

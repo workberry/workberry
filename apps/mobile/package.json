@@ -1,0 +1,39 @@
+{
+  "name": "@workberry/mobile",
+  "version": "0.0.1",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "ios": "expo start --ios",
+    "android": "expo start --android",
+    "export": "expo export",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@expo/vector-icons": "^15.0.0",
+    "@tanstack/react-query": "^5.108.10",
+    "@workberry/api-client": "workspace:*",
+    "@workberry/core": "workspace:*",
+    "expo": "~58.1.5",
+    "expo-constants": "~58.0.16",
+    "expo-device": "~58.0.5",
+    "expo-linking": "~58.0.18",
+    "expo-notifications": "~58.1.12",
+    "expo-router": "~58.1.2",
+    "expo-secure-store": "~58.0.4",
+    "expo-status-bar": "~58.0.6",
+    "expo-web-browser": "~58.1.0",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@types/react": "~19.3.0",
+    "babel-preset-expo": "~58.0.0",
+    "typescript": "~5.9.3"
+  }
+}

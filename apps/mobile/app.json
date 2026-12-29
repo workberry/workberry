@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Workberry",
+    "slug": "workberry",
+    "version": "0.3.0",
+    "scheme": "workberry",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.workberry.mobile"
+    },
+    "android": {
+      "package": "app.workberry.mobile",
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": ["expo-router", "expo-secure-store", "expo-web-browser", ["expo-notifications", { "defaultChannel": "reminders" }]],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

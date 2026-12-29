@@ -1,0 +1,27 @@
+{
+  "name": "@workberry/core",
+  "version": "0.0.1",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./adf": "./src/adf/index.ts",
+    "./atlassian": "./src/atlassian/index.ts",
+    "./capacity": "./src/capacity/index.ts",
+    "./desktop": "./src/desktop/index.ts",
+    "./phone": "./src/phone/index.ts",
+    "./planning": "./src/planning/index.ts",
+    "./time": "./src/time/index.ts",
+    "./workday": "./src/workday/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "type-check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

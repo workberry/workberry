@@ -1,0 +1,21 @@
+node_modules/
+dist/
+.turbo/
+coverage/
+*.log
+.DS_Store
+
+# the built-in database (DATABASE_URL=pglite:.data)
+.data/
+
+# secrets — never commit
+.env
+.env.*
+!.env.example
+
+# drizzle generated migrations are committed; local db dumps are not
+*.dump
+
+# the desktop app: what it is built into, and the installers
+apps/desktop/build/
+apps/desktop/release/

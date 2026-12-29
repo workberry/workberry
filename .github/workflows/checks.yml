@@ -1,0 +1,41 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm type-check
+      - run: pnpm test --continue # every suite, also after one failed
+      - run: pnpm build
+      - name: What the desktop program is made of
+        run: pnpm --filter @workberry/desktop exec node scripts/build.mjs
+      - name: The API's description is up to date
+        if: runner.os == 'Linux'
+        run: |
+          pnpm --filter @workberry/api openapi
+          pnpm --filter @workberry/api-client generate
+          git diff --exit-code

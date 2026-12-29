@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+
+# pnpm v10+ blocks native package builds by default. Each entry below runs a
+# native install-time build; keep the justification current.
+allowBuilds:
+  esbuild: true # native binary used by tsx (api dev runtime), vite and vitest
+  node-pty: false # its npm package already holds the built files for Windows and Mac
+  electron-winstaller: false # part of electron-builder, only for an installer type not used here

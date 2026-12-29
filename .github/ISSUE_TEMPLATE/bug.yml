@@ -1,0 +1,44 @@
+name: Something is broken
+description: Tell us what went wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out tokens, `.env` files and your company's tickets. Everyone can read this.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Program for Windows
+        - Program for Mac
+        - From the source, in the browser
+        - Phone app
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Which version?
+      placeholder: "0.1.0"
+  - type: dropdown
+    id: board
+    attributes:
+      label: What kind of Jira board?
+      options:
+        - With sprints
+        - Kanban
+        - Not sure
+  - type: checkboxes
+    id: demo
+    attributes:
+      label: The demo
+      options:
+        - label: It also happens in the demo (`pnpm demo`)

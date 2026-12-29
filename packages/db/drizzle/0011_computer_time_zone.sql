@@ -1,0 +1,1 @@
+ALTER TABLE "teams" ALTER COLUMN "time_zone" SET DEFAULT 'UTC';

@@ -1,0 +1,15 @@
+name: An idea
+description: Suggest something Workberry should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is hard or slow today?
+      description: The problem helps more than the solution. Please leave out company details; everyone can read this.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?

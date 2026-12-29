@@ -1,0 +1,103 @@
+# A tag like v0.2.0 builds the programs, starts each one, and puts them in a draft release.
+# "Run workflow" on the Actions page does the same without a release, to try things out.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: The tag names the version of the program
+        if: github.ref_type == 'tag'
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./apps/desktop/package.json').version")"
+      - run: pnpm type-check
+      - run: pnpm test
+
+  windows:
+    needs: test
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/desktop
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm installer:win
+      - name: Install it
+        shell: pwsh
+        run: Start-Process -Wait -FilePath (Get-ChildItem release/Workberry-Setup-*.exe).FullName -ArgumentList '/S'
+      - name: Start what was installed
+        shell: pwsh
+        run: pnpm smoke "$env:LOCALAPPDATA\Programs\workberry\Workberry.exe"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: apps/desktop/release/Workberry-Setup-*.exe
+          if-no-files-found: error
+
+  mac:
+    needs: test
+    runs-on: macos-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/desktop
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm installer:mac
+      - name: Start it
+        run: |
+          ditto -x -k release/Workberry-*-mac-arm64.zip trial
+          pnpm smoke trial/Workberry.app/Contents/MacOS/Workberry
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mac
+          path: apps/desktop/release/Workberry-*-mac-*.zip
+          if-no-files-found: error
+
+  draft:
+    needs: [windows, mac]
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: files
+          merge-multiple: true
+      - name: Make the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd files
+          sha256sum * > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --verify-tag --generate-notes --title "Workberry ${GITHUB_REF_NAME#v}" *

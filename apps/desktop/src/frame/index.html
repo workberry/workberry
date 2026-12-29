@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'" />
+    <title>Workberry</title>
+    <link rel="stylesheet" href="frame.css" />
+  </head>
+  <body>
+    <main id="stage" role="status"></main>
+    <section id="panel" aria-label="Terminal" hidden>
+      <div id="handle" role="separator" aria-orientation="horizontal" aria-label="Height of the terminal" tabindex="0"></div>
+      <header>
+        <div id="tabs" role="tablist" aria-label="Terminals"></div>
+        <button id="add" type="button" title="New terminal" aria-label="New terminal">+</button>
+        <span class="space"></span>
+        <select id="shell" aria-label="Shell for new terminals" title="Shell for new terminals"></select>
+        <button id="hide" type="button" title="Hide the terminal (it keeps running)" aria-label="Hide the terminal"></button>
+      </header>
+      <div id="screens"></div>
+    </section>
+    <footer id="bar"></footer>
+    <script src="frame.js"></script>
+  </body>
+</html>

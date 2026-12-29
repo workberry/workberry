@@ -1,0 +1,1 @@
+ALTER TABLE "member_day_overrides" DROP COLUMN "capacity_minutes";

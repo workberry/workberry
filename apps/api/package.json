@@ -1,0 +1,45 @@
+{
+  "name": "@workberry/api",
+  "version": "0.0.1",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "exports": {
+    "./create-env": "./src/setup/create.ts",
+    "./env": "./src/config/env.ts",
+    "./run": "./src/run.ts",
+    "./window": "./src/ownWindow.ts"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "demo": "tsx demo/start.ts",
+    "demo:jira": "tsx demo/jira.ts",
+    "env:create": "tsx scripts/create-env.ts",
+    "openapi": "tsx scripts/write-openapi.ts",
+    "test": "vitest run",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/static": "^11.0.0",
+    "@fastify/swagger": "^9.10.0",
+    "@fastify/type-provider-typebox": "^6.3.1",
+    "@sinclair/typebox": "^0.34.52",
+    "@workberry/core": "workspace:*",
+    "@workberry/db": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "env-schema": "^8.0.2",
+    "fastify": "^5.12.10",
+    "ical.js": "^2.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "pino-pretty": "^13.2.0",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
